@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamumu Milk Bomber</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            color: #333;
+        }
+
+        /* Header - Common tarzı */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            height: 70px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-circle {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .logo-circle.blue {
+            background: #3b82f6;
+            top: 2px;
+            left: 12px;
+            z-index: 3;
+        }
+
+        .logo-circle.red {
+            background: #ef4444;
+            bottom: 2px;
+            left: 4px;
+            z-index: 2;
+        }
+
+        .logo-circle.pink {
+            background: #ec4899;
+            bottom: 2px;
+            right: 4px;
+            z-index: 1;
+        }
+
+        .site-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .progress-bar {
+            width: 80px;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            width: 90%;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .about-btn {
+            background: white;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .about-btn:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .profile-section:hover {
+            background: #f9fafb;
+        }
+
+        .balance-text {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .profile-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .username {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .main-content {
+            padding: 24px;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .game-area {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        #gameCanvas {
+            background: linear-gradient(to bottom, #87ceeb 0%, #e0f6ff 50%, #90ee90 100%);
+            border-radius: 8px;
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 32px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .info-item span:last-child {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .controls {
+            text-align: center;
+        }
+
+        .controls p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .start-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .start-btn:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .start-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6b7280 !important;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563 !important;
+        }
+
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        /* Side Stats Styles */
+        .side-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 150px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* Hearts Container */
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .heart {
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .heart.empty {
+            filter: grayscale(100%);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-circle blue"></div>
+                <div class="logo-circle red"></div>
+                <div class="logo-circle pink"></div>
+            </div>
+            <div class="site-name">Lamumu Milk Bomber</div>
+        </div>
+        
+        <div class="header-center">
+            <div class="progress-item">
+                <span>Weekly Aura Target</span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="progress-text">90 / 100 Aura</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="about-btn">About</button>
+            <div class="icon-btn">🔗</div>
+            <div class="icon-btn">❓</div>
+            <div class="icon-btn">🔔</div>
+            <div class="profile-section">
+                <span class="balance-text">2.3 ETH</span>
+                <span class="username" id="username"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana içerik -->
+    <div class="main-content">
+        <!-- Game Container with Side Stats -->
+        <div style="display: flex; gap: 24px; justify-content: center; align-items: flex-start;">
+            <!-- Oyun Alanı -->
+            <div class="game-area">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+            </div>
+            
+            <!-- Side Stats -->
+            <div class="side-stats">
+                <div class="stat-card">
+                    <h3>⏱️ Time</h3>
+                    <div class="stat-value" id="timeDisplay">02:00</div>
+                </div>
+                <div class="stat-card">
+                    <h3>🏆 Score</h3>
+                    <div class="stat-value" id="scoreDisplay">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💣 Lives</h3>
+                    <div class="hearts-container" id="livesDisplay">
+                        <span class="heart" id="heart1">❤️</span>
+                        <span class="heart" id="heart2">❤️</span>
+                        <span class="heart" id="heart3">❤️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kontroller -->
+        <div class="controls">
+            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 20px;">
+                <button id="startBtn" class="start-btn">Start Game</button>
+                <button id="howToPlayBtn" class="start-btn btn-secondary" onclick="showHowToPlay()">How to Play</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Username Modal -->
+    <div class="modal" id="usernameModal">
+        <div class="modal-content">
+            <h2>🎮 Welcome to Lamumu Milk Bomber!</h2>
+            <p>Please enter your username before starting the game:</p>
+            <input type="text" id="usernameInput" placeholder="Enter your username..." style="padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 8px; width: 100%; margin: 16px 0;">
+            <button class="start-btn" onclick="setUsername()">Continue</button>
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div class="modal" id="howToPlayModal">
+        <div class="modal-content">
+            <h2>🎮 How to Play</h2>
+            <div style="text-align: left; margin: 20px 0; line-height: 1.8;">
+                <p><strong>🎯 Objective:</strong> Bomb trucks within 2 minutes to achieve the highest score!</p>
+                <br>
+                <p><strong>🕹️ Controls:</strong></p>
+                <p>• ⬅️ ➡️ ⬆️ ⬇️ Arrow keys to move the UFO</p>
+                <p>• 💣 SPACE key to drop bombs downward</p>
+                <br>
+                <p><strong>🚛 Truck Bombing:</strong></p>
+                <p>• Drop bombs on trucks</p>
+                <p>• When a bomb hits a truck, the truck explodes and disappears</p>
+                <p>• Each truck is worth 100 points</p>
+                <br>
+                <p><strong>⚠️ Missiles:</strong></p>
+                <p>• Missiles come from left and right sides</p>
+                <p>• If a missile hits you, you lose 1 life</p>
+                <p>• Game ends when all 3 lives are lost</p>
+                <br>
+                <p><strong>🏆 Tips:</strong></p>
+                <p>• Fly above trucks and drop bombs</p>
+                <p>• Keep moving to avoid missiles</p>
+                <p>• There's a short cooldown between bomb drops</p>
+            </div>
+            <button class="start-btn" onclick="closeHowToPlay()">Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        // Oyun değişkenleri
+        let gameActive = false;
+        let gameTime = 120; // 2 dakika
+        let milkCount = 0;
+        let score = 0;
+        
+        // Canvas setup
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Resim yükleme
+        const ufoImage = new Image();
+        const milkImage = new Image();
+        const truckImage = new Image();
+        const missileImage = new Image();
+        const bombImage = new Image();
+        let imagesLoaded = 0;
+        
+        function checkImagesLoaded() {
+            imagesLoaded++;
+            if (imagesLoaded === 5) {
+                draw(); // İlk çizim
+            }
+        }
+        
+        ufoImage.onload = checkImagesLoaded;
+        milkImage.onload = checkImagesLoaded;
+        truckImage.onload = checkImagesLoaded;
+        missileImage.onload = checkImagesLoaded;
+        bombImage.onload = checkImagesLoaded;
+        
+        ufoImage.src = 'ufocow.png';
+        milkImage.src = 'milk.png';
+        truckImage.src = 'milktruck.png';
+        missileImage.src = 'missile.png';
+        bombImage.src = 'bomb.png';
+        
+        // Oyun değişkenleri
+        let playerLives = 3;
+        let playerName = '';
+        let bombCooldown = 0; // Bomba atma bekleme süresi
+        
+        // UFO (oyuncu) - %40 küçültüldü
+        let ufo = {
+            x: canvas.width / 2,
+            y: 100, // Havada başlar
+            width: 120, // 200 * 0.6 = %40 küçük
+            height: 120,
+            speed: 4
+        };
+        
+        // Milk truck
+        let trucks = [];
+        
+        // Düşman füzeleri (UFO'yu vurmaya çalışan)
+        let enemyMissiles = [];
+        
+        // UFO bombaları (aşağı atılan)
+        let ufoBombs = [];
+        
+        // Süt kutuları (kamyondan çıkanlar)
+        let milkBottles = [];
+        let keys = {};
+        
+        // Event listeners
+        document.addEventListener('keydown', (e) => {
+            keys[e.key] = true;
+            if (e.key === ' ' && bombCooldown <= 0) {
+                // Bomba at
+                dropBomb();
+                bombCooldown = 20; // 20 frame bekleme (yaklaşık 0.3 saniye)
+                e.preventDefault();
+            }
+        });
+        
+        document.addEventListener('keyup', (e) => {
+            keys[e.key] = false;
+        });
+        
+        // UFO çiz
+        function drawUFO() {
+            if (ufoImage.complete) {
+                ctx.drawImage(ufoImage, ufo.x, ufo.y, ufo.width, ufo.height);
+            }
+        }
+        
+        // Süt kutusu çiz
+        function drawMilkBottle(bottle) {
+            if (milkImage.complete) {
+                ctx.drawImage(milkImage, bottle.x, bottle.y, bottle.width, bottle.height);
+            }
+        }
+        
+        // Süt kutusu oluştur
+        function createMilkBottle() {
+            return {
+                x: Math.random() * (canvas.width - 30),
+                y: -40,
+                width: 30,
+                height: 40,
+                speed: Math.random() * 2 + 1,
+                collected: false
+            };
+        }
+        
+        // Çarpışma kontrolü
+        function checkCollision(obj1, obj2) {
+            return obj1.x < obj2.x + obj2.width &&
+                   obj1.x + obj1.width > obj2.x &&
+                   obj1.y < obj2.y + obj2.height &&
+                   obj1.y + obj1.height > obj2.y;
+        }
+        
+        // Mesafe hesapla
+        function getDistance(obj1, obj2) {
+            const dx = (obj1.x + obj1.width/2) - (obj2.x + obj2.width/2);
+            const dy = (obj1.y + obj1.height/2) - (obj2.y + obj2.height/2);
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        
+        // UFO çiz
+        function drawTruck(truck) {
+            if (truckImage.complete) {
+                ctx.drawImage(truckImage, truck.x, truck.y, truck.width, truck.height);
+            }
+        }
+        
+        // Düşman füzesi çiz
+        function drawEnemyMissile(missile) {
+            if (missileImage.complete) {
+                ctx.save();
+                
+                // Eğer soldan geliyorsa füzeyi çevir (sağa bakması için)
+                if (missile.direction === 1) {
+                    ctx.translate(missile.x + missile.width, missile.y);
+                    ctx.scale(-1, 1);
+                    ctx.drawImage(missileImage, 0, 0, missile.width, missile.height);
+                } else {
+                    // Sağdan geliyorsa normal (sola bakar)
+                    ctx.drawImage(missileImage, missile.x, missile.y, missile.width, missile.height);
+                }
+                
+                ctx.restore();
+            }
+        }
+        
+        // UFO bombası çiz
+        function drawBomb(bomb) {
+            if (bombImage.complete) {
+                ctx.drawImage(bombImage, bomb.x, bomb.y, bomb.width, bomb.height);
+            }
+        }
+        
+        // Truck oluştur
+        function createTruck() {
+            return {
+                x: -120, // Soldan başlar
+                y: canvas.height - 90, // Yolda
+                width: 120,
+                height: 80, // Yükseklik artırıldı
+                speed: 2,
+                milkCount: Math.floor(Math.random() * 8) + 3 // 3-10 süt
+            };
+        }
+        
+        // Düşman füzesi oluştur (büyütüldü)
+        function createEnemyMissile() {
+            const fromLeft = Math.random() < 0.5;
+            return {
+                x: fromLeft ? -60 : canvas.width,
+                y: Math.random() * (canvas.height - 200) + 50,
+                width: 60, // 40'tan 60'a büyütüldü
+                height: 25, // 15'ten 25'e büyütüldü
+                speed: fromLeft ? 2.5 : -2.5, // Biraz yavaşlatıldı
+                direction: fromLeft ? 1 : -1
+            };
+        }
+        
+        // UFO bombası oluştur
+        function dropBomb() {
+            const bomb = {
+                x: ufo.x + ufo.width/2 - 15, // UFO'nun merkezinden
+                y: ufo.y + ufo.height,
+                width: 30,
+                height: 30,
+                speed: 5 // Aşağı doğru hız
+            };
+            ufoBombs.push(bomb);
+        }
+        
+        // UFO güncelle (4 yönlü hareket)
+        function updateUFO() {
+            if (keys['ArrowLeft'] && ufo.x > 0) {
+                ufo.x -= ufo.speed;
+            }
+            if (keys['ArrowRight'] && ufo.x < canvas.width - ufo.width) {
+                ufo.x += ufo.speed;
+            }
+            if (keys['ArrowUp'] && ufo.y > 0) {
+                ufo.y -= ufo.speed;
+            }
+            if (keys['ArrowDown'] && ufo.y < canvas.height - ufo.height) {
+                ufo.y += ufo.speed;
+            }
+            
+            // Bomba cooldown'unu azalt
+            if (bombCooldown > 0) {
+                bombCooldown--;
+            }
+        }
+        
+        // Truck güncelle
+        function updateTrucks() {
+            for (let i = trucks.length - 1; i >= 0; i--) {
+                const truck = trucks[i];
+                truck.x += truck.speed;
+                
+                // Bomba ile çarpışma kontrolü
+                for (let j = ufoBombs.length - 1; j >= 0; j--) {
+                    const bomb = ufoBombs[j];
+                    if (checkCollision(truck, bomb)) {
+                        // Kamyon patladı!
+                        trucks.splice(i, 1);
+                        ufoBombs.splice(j, 1);
+                        score += 100; // Kamyon patlatma bonusu
+                        updateDisplay();
+                        break; // Bu kamyon öldü, döngüden çık
+                    }
+                }
+                
+                // Ekran dışına çıkan kamyonu kaldır
+                if (truck.x > canvas.width) {
+                    trucks.splice(i, 1);
+                }
+            }
+            
+            // Yeni kamyon oluştur
+            if (Math.random() < 0.008) { // Biraz daha sık
+                trucks.push(createTruck());
+            }
+        }
+        
+        // Düşman füzeleri güncelle
+        function updateEnemyMissiles() {
+            for (let i = enemyMissiles.length - 1; i >= 0; i--) {
+                const missile = enemyMissiles[i];
+                missile.x += missile.speed;
+                
+                // UFO ile çarpışma kontrolü
+                if (checkCollision(ufo, missile)) {
+                    enemyMissiles.splice(i, 1);
+                    playerLives--;
+                    updateDisplay();
+                    
+                    if (playerLives <= 0) {
+                        endGame();
+                        return;
+                    }
+                    continue;
+                }
+                
+                // Ekran dışına çıkan füzeyi kaldır
+                if (missile.x < -70 || missile.x > canvas.width + 70) {
+                    enemyMissiles.splice(i, 1);
+                }
+            }
+            
+            // Yeni düşman füzesi oluştur (daha az sıklıkta)
+            if (Math.random() < 0.003) { // 0.008'den 0.003'e düşürüldü
+                enemyMissiles.push(createEnemyMissile());
+            }
+        }
+        
+        // UFO bombalarını güncelle
+        function updateUfoBombs() {
+            for (let i = ufoBombs.length - 1; i >= 0; i--) {
+                const bomb = ufoBombs[i];
+                bomb.y += bomb.speed; // Aşağı doğru hareket
+                
+                // Ekran dışına çıkan bombayı kaldır
+                if (bomb.y > canvas.height) {
+                    ufoBombs.splice(i, 1);
+                }
+            }
+        }
+        
+        // Kamyondan süt oluştur
+        function createMilkFromTruck(truck) {
+            const milk = {
+                x: truck.x + truck.width/2 + (Math.random() - 0.5) * 20,
+                y: truck.y,
+                width: 25,
+                height: 35,
+                speed: 1,
+                collected: false,
+                fromTruck: true
+            };
+            milkBottles.push(milk);
+        }
+        
+        // Süt kutularını güncelle
+        function updateMilkBottles() {
+            for (let i = milkBottles.length - 1; i >= 0; i--) {
+                const bottle = milkBottles[i];
+                
+                if (!bottle.collected) {
+                    // UFO'ya doğru çekim efekti (space basılıyken güçlenir)
+                    if (bottle.fromTruck) {
+                        const distance = getDistance(ufo, bottle);
+                        if (distance < 150) {
+                            const attractionForce = milkPulling ? 0.15 : 0.05; // Space basılıyken daha güçlü
+                            const dx = (ufo.x + ufo.width/2) - (bottle.x + bottle.width/2);
+                            const dy = (ufo.y + ufo.height/2) - (bottle.y + bottle.height/2);
+                            
+                            bottle.x += dx * attractionForce;
+                            bottle.y += dy * attractionForce;
+                        }
+                    } else {
+                        // Normal düşen sütler
+                        bottle.y += bottle.speed;
+                    }
+                    
+                    // Çarpışma kontrolü
+                    if (checkCollision(ufo, bottle)) {
+                        bottle.collected = true;
+                        milkCount++;
+                        score += bottle.fromTruck ? 20 : 10;
+                        updateDisplay();
+                    }
+                    
+                    // Ekran dışına çıkma
+                    if (bottle.y > canvas.height || bottle.x < -50 || bottle.x > canvas.width + 50) {
+                        milkBottles.splice(i, 1);
+                    }
+                } else {
+                    milkBottles.splice(i, 1);
+                }
+            }
+        }
+        
+        // Oyunu çiz
+        function draw() {
+            // Canvas temizle
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Yol çiz
+            ctx.fillStyle = '#444';
+            ctx.fillRect(0, canvas.height - 100, canvas.width, 100);
+            
+            // Yol çizgileri
+            ctx.fillStyle = '#fff';
+            for (let i = 0; i < canvas.width; i += 60) {
+                ctx.fillRect(i, canvas.height - 55, 30, 5);
+            }
+            
+            // Kamyonları çiz
+            trucks.forEach(truck => {
+                drawTruck(truck);
+            });
+            
+            // Düşman füzeleri çiz
+            enemyMissiles.forEach(missile => {
+                drawEnemyMissile(missile);
+            });
+            
+            // UFO bombalarını çiz
+            ufoBombs.forEach(bomb => {
+                drawBomb(bomb);
+            });
+            
+            // UFO çiz
+            drawUFO();
+            
+            // Süt kutularını çiz
+            milkBottles.forEach(bottle => {
+                if (!bottle.collected) {
+                    drawMilkBottle(bottle);
+                }
+            });
+            
+            // Canvas artık temiz - yan panelde gösteriliyor
+        }
+        
+        // Kalpleri güncelle
+        function updateHearts() {
+            for (let i = 1; i <= 3; i++) {
+                const heart = document.getElementById(`heart${i}`);
+                if (i <= playerLives) {
+                    heart.classList.remove('empty');
+                } else {
+                    heart.classList.add('empty');
+                }
+            }
+        }
+        
+        // Ekran güncelle
+        function updateDisplay() {
+            // Yan paneli güncelle
+            document.getElementById('scoreDisplay').textContent = score;
+            updateHearts(); // Kalpleri güncelle
+            
+            // Zamanı güncelle
+            const minutes = Math.floor(gameTime / 60);
+            const seconds = gameTime % 60;
+            const timeStr = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timeDisplay').textContent = timeStr;
+        }
+        
+        // Zamanlayıcı
+        function updateTimer() {
+            if (!gameActive) return;
+            
+            gameTime--;
+            updateDisplay(); // Zamanı güncelle
+            
+            if (gameTime <= 0) {
+                endGame();
+                return;
+            }
+            
+            setTimeout(updateTimer, 1000);
+        }
+        
+        // Oyun döngüsü
+        function gameLoop() {
+            if (!gameActive) return;
+            
+            updateUFO();
+            updateTrucks();
+            updateEnemyMissiles();
+            updateUfoBombs();
+            updateMilkBottles();
+            draw();
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Username ayarla
+        function setUsername() {
+            const input = document.getElementById('usernameInput');
+            playerName = input.value.trim() || 'Player';
+            document.getElementById('username').textContent = playerName;
+            document.getElementById('usernameModal').style.display = 'none';
+            document.getElementById('howToPlayModal').style.display = 'flex';
+        }
+        
+        // Oyunu başlat
+        function startGame() {
+            
+            gameActive = true;
+            gameTime = 120;
+            milkCount = 0;
+            score = 0;
+            playerLives = 3;
+            milkBottles = [];
+            trucks = [];
+            enemyMissiles = [];
+            ufoBombs = [];
+            bombCooldown = 0;
+            
+            // UFO pozisyonunu sıfırla
+            ufo.x = canvas.width / 2;
+            ufo.y = 100;
+            
+            document.getElementById('startBtn').textContent = 'Game in Progress...';
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('howToPlayBtn').style.display = 'none';
+            
+            updateDisplay();
+            updateTimer();
+            gameLoop();
+        }
+        
+        // Oyunu bitir
+        function endGame() {
+            gameActive = false;
+            document.getElementById('startBtn').textContent = 'Play Again';
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('howToPlayBtn').style.display = 'inline-block';
+            
+            alert(`Game Over!\\nFinal Score: ${score}`);
+        }
+        
+        // How to Play fonksiyonları
+        function showHowToPlay() {
+            document.getElementById('howToPlayModal').style.display = 'flex';
+        }
+        
+        function closeHowToPlay() {
+            document.getElementById('howToPlayModal').style.display = 'none';
+        }
+        
+        // Enter tuşu ile username girişi
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.getElementById('usernameModal').style.display !== 'none') {
+                setUsername();
+            }
+        });
+        
+        // Event listeners
+        document.getElementById('startBtn').addEventListener('click', startGame);
+        
+        // Sayfa yüklendiğinde
+        window.onload = function() {
+            // İlk çizim (sadece resimler yüklendiyse)
+            if (imagesLoaded === 5) {
+                draw();
+            }
+            
+            // Username modalını göster
+            document.getElementById('usernameModal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>
